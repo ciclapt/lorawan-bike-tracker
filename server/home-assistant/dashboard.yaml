@@ -1,0 +1,517 @@
+title: ISEL Bike Tracker
+views:
+  - title: Overview
+    path: overview
+    icon: mdi:map-marker
+    cards:
+      - type: map
+        hours_to_show: 48
+        fit_markers: true
+        auto_fit: true
+        default_zoom: 14
+        aspect_ratio: "21:9"
+        theme_mode: auto
+        entities:
+          - entity: device_tracker.isel_asset_tracker_isel_asset_tracker
+      - type: conditional
+        conditions:
+          - entity: binary_sensor.isel_asset_tracker_posicao_desatualizada
+            state: "on"
+        card:
+          type: markdown
+          content: >
+            ## ⚠️ Posição desatualizada
+            O tracker está sem fix GPS atual. A posição no mapa é a do último
+            fix conhecido e pode já não corresponder à posição real. Consulta o
+            cartão Posição para a idade e a precisão estimada. Os satélites
+            ficam a vazio enquanto não houver cobertura.
+      - type: gauge
+        name: Bateria
+        entity: sensor.isel_asset_tracker_bateria_nivel
+        unit: "%"
+        min: 0
+        max: 100
+        severity:
+          green: 50
+          yellow: 20
+          red: 0
+      - type: entity
+        entity: sensor.isel_asset_tracker_autonomia
+        name: Autonomia estimada
+        icon: mdi:battery-clock
+        state_color: true
+      - type: entities
+        title: Posição
+        show_header_toggle: false
+        entities:
+          - entity: sensor.isel_asset_tracker_posicao_status
+            name: Estado da posição
+            icon: mdi:map-marker-question
+          - entity: sensor.isel_asset_tracker_posicao_idade
+            name: Idade da posição
+            icon: mdi:map-marker-distance
+          - entity: sensor.isel_asset_tracker_gps_precisao
+            name: Precisão estimada
+            icon: mdi:map-marker-radius
+          - entity: binary_sensor.isel_asset_tracker_posicao_desatualizada
+            name: Desatualizada
+            icon: mdi:map-marker-alert
+          - entity: sensor.isel_asset_tracker_satelites
+            name: Satélites (fix atual)
+      - type: entities
+        title: Último contacto
+        show_header_toggle: false
+        entities:
+          - entity: sensor.isel_asset_tracker_ultimo_contacto
+            name: Recebido
+            icon: mdi:clock-outline
+          - entity: sensor.isel_asset_tracker_wake_reason
+            name: Motivo
+          - entity: sensor.isel_asset_tracker_wake_code
+            name: Wake code
+          - entity: sensor.isel_asset_tracker_tipo_payload
+            name: Tipo payload
+          - entity: sensor.isel_asset_tracker_ttff_status
+            name: GPS status
+          - entity: sensor.isel_asset_tracker_uptime_tx
+            name: Uptime desde boot
+          - entity: sensor.isel_asset_tracker_tx_count_rtc
+            name: TX enviados
+          - entity: sensor.isel_asset_tracker_tx_fails_rtc
+            name: TX falhados
+          - entity: sensor.isel_asset_tracker_tx_perdidos_ar
+            name: TX perdidos no ar
+            icon: mdi:transmission-tower-off
+          - entity: sensor.isel_asset_tracker_tx_perda
+            name: TX perda
+            icon: mdi:chart-line-variant
+          - entity: sensor.isel_asset_tracker_frame_counter
+            name: Frame counter
+          - entity: sensor.isel_asset_tracker_intervalo_heartbeat
+            name: Intervalo heartbeat
+            icon: mdi:timer-sync-outline
+          - entity: sensor.isel_asset_tracker_heartbeats_parados
+            name: Heartbeats parados
+            icon: mdi:sleep
+      - type: glance
+        title: Condições do último uplink
+        columns: 4
+        entities:
+          - entity: sensor.isel_asset_tracker_satelites
+            name: Satélites
+          - entity: sensor.isel_asset_tracker_ttff_gps
+            name: TTFF
+          - entity: sensor.isel_asset_tracker_tempo_join
+            name: JOIN
+          - entity: sensor.isel_asset_tracker_spreading_factor
+            name: SF
+          - entity: sensor.isel_asset_tracker_coding_rate
+            name: CR
+          - entity: sensor.isel_asset_tracker_bandwidth
+            name: BW
+          - entity: sensor.isel_asset_tracker_rssi_uplink
+            name: RSSI UL
+          - entity: sensor.isel_asset_tracker_snr_uplink
+            name: SNR UL
+          - entity: sensor.isel_asset_tracker_rssi_downlink
+            name: RSSI DL
+          - entity: sensor.isel_asset_tracker_snr_downlink
+            name: SNR DL
+      - type: entities
+        title: Saúde do sistema
+        show_header_toggle: false
+        entities:
+          - entity: binary_sensor.isel_asset_tracker_crash_detetado
+            name: Crash no ciclo anterior
+          - entity: sensor.isel_asset_tracker_crash_summary
+            name: Resumo do crash
+          - entity: sensor.isel_asset_tracker_reset_summary
+            name: Contadores de reset (NVS)
+          - entity: sensor.isel_asset_tracker_boot_count_lsb
+            name: Boot count (LSB)
+      - type: conditional
+        conditions:
+          - entity: binary_sensor.isel_asset_tracker_crash_detetado
+            state: "on"
+        card:
+          type: markdown
+          content: >
+            ## Crash detetado no ciclo anterior
+            **Estado:** {{ states('sensor.isel_asset_tracker_crash_state') }}
+            ({{ states('sensor.isel_asset_tracker_crash_wake') }})
+            **Duração até crash:** {{
+            states('sensor.isel_asset_tracker_crash_duration') }} s
+            Estados possíveis: clean_sleep (sem crash), setup (em setup, antes
+            de Mcu.begin), INIT/JOIN/SEND/CYCLE/SLEEP (na FSM principal).
+      - type: conditional
+        conditions:
+          - entity: sensor.isel_asset_tracker_wake_code
+            state_not: "0"
+          - entity: sensor.isel_asset_tracker_wake_code
+            state_not: "1"
+          - entity: sensor.isel_asset_tracker_wake_code
+            state_not: "8"
+        card:
+          type: markdown
+          content: >
+            ## Reset anómalo detetado
+            Último wake: **{{ states('sensor.isel_asset_tracker_wake_reason')
+            }}** (código {{ states('sensor.isel_asset_tracker_wake_code') |
+            default('?', true) }})
+            Causas comuns:
+            - **brownout** (4): tensão caiu durante TX. Verificar bateria. -
+            **watchdog** (5): firmware bloqueou >300s. Verificar logs. -
+            **panic** (6): exceção C++. Bug no firmware. - **sw-reset** (7):
+            esp_restart programático. - **power-on** (3): bateria
+            desligada/ligada manualmente. - **usb-reset** (8): cabo USB CDC (só
+            em teste, ignorar).
+  - title: Mapa
+    path: mapa
+    icon: mdi:map
+    type: panel
+    cards:
+      - type: vertical-stack
+        cards:
+          - type: entities
+            title: Período do mapa
+            show_header_toggle: false
+            entities:
+              - entity: input_select.tracker_map_period
+                name: Janela temporal
+                icon: mdi:calendar-range
+              - entity: sensor.isel_asset_tracker_posicao_status
+                name: Estado da posição
+                icon: mdi:map-marker-question
+          - type: conditional
+            conditions:
+              - entity: input_select.tracker_map_period
+                state: 24h
+            card:
+              type: map
+              hours_to_show: 24
+              fit_markers: true
+              auto_fit: true
+              default_zoom: 14
+              aspect_ratio: "21:9"
+              theme_mode: auto
+              entities:
+                - entity: device_tracker.isel_asset_tracker_isel_asset_tracker
+          - type: conditional
+            conditions:
+              - entity: input_select.tracker_map_period
+                state: 72h
+            card:
+              type: map
+              hours_to_show: 72
+              fit_markers: true
+              auto_fit: true
+              default_zoom: 14
+              aspect_ratio: "21:9"
+              theme_mode: auto
+              entities:
+                - entity: device_tracker.isel_asset_tracker_isel_asset_tracker
+          - type: conditional
+            conditions:
+              - entity: input_select.tracker_map_period
+                state: 7d
+            card:
+              type: map
+              hours_to_show: 168
+              fit_markers: true
+              auto_fit: true
+              default_zoom: 14
+              aspect_ratio: "21:9"
+              theme_mode: auto
+              entities:
+                - entity: device_tracker.isel_asset_tracker_isel_asset_tracker
+          - type: conditional
+            conditions:
+              - entity: input_select.tracker_map_period
+                state: 30d
+            card:
+              type: map
+              hours_to_show: 720
+              fit_markers: true
+              auto_fit: true
+              default_zoom: 14
+              aspect_ratio: "21:9"
+              theme_mode: auto
+              entities:
+                - entity: device_tracker.isel_asset_tracker_isel_asset_tracker
+  - title: Detalhes
+    path: detalhes
+    icon: mdi:format-list-bulleted
+    cards:
+      - type: entities
+        title: Identificação & contexto
+        show_header_toggle: false
+        entities:
+          - entity: sensor.isel_asset_tracker_ultimo_contacto
+            name: Último contacto
+          - entity: sensor.isel_asset_tracker_wake_reason
+            name: Motivo do wake
+          - entity: sensor.isel_asset_tracker_wake_code
+            name: Wake code
+          - entity: sensor.isel_asset_tracker_tipo_payload
+            name: Tipo de payload
+          - entity: sensor.isel_asset_tracker_uptime_tx
+            name: Uptime TX
+          - entity: sensor.isel_asset_tracker_tx_count_rtc
+            name: TX Count (RTC)
+          - entity: sensor.isel_asset_tracker_tx_fails_rtc
+            name: TX falhados (RTC)
+          - entity: sensor.isel_asset_tracker_tx_perdidos_ar
+            name: TX perdidos no ar
+          - entity: sensor.isel_asset_tracker_tx_perda
+            name: TX perda (%)
+          - entity: sensor.isel_asset_tracker_frame_counter
+            name: Frame Counter
+          - entity: sensor.isel_asset_tracker_intervalo_heartbeat
+            name: Intervalo heartbeat
+          - entity: sensor.isel_asset_tracker_heartbeats_parados
+            name: Heartbeats parados (sem movimento)
+      - type: entities
+        title: Bateria
+        show_header_toggle: false
+        entities:
+          - entity: sensor.isel_asset_tracker_bateria_nivel
+            name: Nível
+          - entity: sensor.isel_asset_tracker_bateria
+            name: Tensão
+          - entity: sensor.isel_asset_tracker_bateria_mv
+            name: Tensão (mV)
+          - entity: sensor.isel_asset_tracker_autonomia
+            name: Autonomia estimada
+      - type: entities
+        title: GNSS
+        show_header_toggle: false
+        entities:
+          - entity: sensor.isel_asset_tracker_posicao_status
+            name: Estado da posição
+          - entity: sensor.isel_asset_tracker_posicao_idade
+            name: Idade da posição
+          - entity: sensor.isel_asset_tracker_gps_precisao
+            name: Precisão estimada
+          - entity: binary_sensor.isel_asset_tracker_posicao_desatualizada
+            name: Posição desatualizada
+          - entity: sensor.isel_asset_tracker_latitude
+            name: Latitude
+          - entity: sensor.isel_asset_tracker_longitude
+            name: Longitude
+          - entity: sensor.isel_asset_tracker_altitude
+            name: Altitude
+          - entity: sensor.isel_asset_tracker_satelites
+            name: Satélites
+          - entity: sensor.isel_asset_tracker_ttff_gps
+            name: TTFF (tempo até fix)
+          - entity: sensor.isel_asset_tracker_ttff_status
+            name: Qualidade do fix
+      - type: entities
+        title: LoRaWAN
+        show_header_toggle: false
+        entities:
+          - entity: sensor.isel_asset_tracker_tempo_join
+            name: Tempo JOIN
+          - entity: sensor.isel_asset_tracker_spreading_factor
+            name: Spreading Factor
+          - entity: sensor.isel_asset_tracker_bandwidth
+            name: Bandwidth
+          - entity: sensor.isel_asset_tracker_coding_rate
+            name: Coding Rate
+          - entity: sensor.isel_asset_tracker_gateway
+            name: Gateway
+      - type: entities
+        title: Qualidade de sinal
+        show_header_toggle: false
+        entities:
+          - entity: sensor.isel_asset_tracker_rssi_uplink
+            name: RSSI Uplink
+          - entity: sensor.isel_asset_tracker_snr_uplink
+            name: SNR Uplink
+          - entity: sensor.isel_asset_tracker_rssi_downlink
+            name: RSSI Downlink
+          - entity: sensor.isel_asset_tracker_snr_downlink
+            name: SNR Downlink
+      - type: entities
+        title: TX & fiabilidade da ligação
+        show_header_toggle: false
+        entities:
+          - entity: sensor.isel_asset_tracker_tx_count_rtc
+            name: TX enviados (RTC)
+          - entity: sensor.isel_asset_tracker_tx_fails_rtc
+            name: TX falhados (firmware)
+          - entity: sensor.isel_asset_tracker_tx_perdidos_ar
+            name: TX perdidos no ar (derivado)
+          - entity: sensor.isel_asset_tracker_tx_perda
+            name: TX perda observada (%)
+          - entity: sensor.isel_asset_tracker_frame_counter
+            name: Frame Counter (LoRaWAN)
+      - type: entities
+        title: Diagnóstico de crash (RTC RAM)
+        show_header_toggle: false
+        entities:
+          - entity: binary_sensor.isel_asset_tracker_crash_detetado
+            name: Crash no ciclo anterior
+          - entity: sensor.isel_asset_tracker_crash_state
+            name: Estado da FSM no crash
+          - entity: sensor.isel_asset_tracker_crash_wake
+            name: Wake reason do ciclo crashado
+          - entity: sensor.isel_asset_tracker_crash_duration
+            name: Duração até crash
+          - entity: sensor.isel_asset_tracker_crash_summary
+            name: Resumo
+      - type: entities
+        title: Contadores de reset (NVS, persistentes)
+        show_header_toggle: false
+        entities:
+          - entity: sensor.isel_asset_tracker_resets_brownout
+            name: Resets por brownout
+          - entity: sensor.isel_asset_tracker_resets_watchdog
+            name: Resets por watchdog
+          - entity: sensor.isel_asset_tracker_resets_power_on
+            name: Resets por power-on
+          - entity: sensor.isel_asset_tracker_boot_count_lsb
+            name: Total de boots (LSB)
+          - entity: sensor.isel_asset_tracker_reset_summary
+            name: Resumo
+  - title: Estatísticas
+    path: stats
+    icon: mdi:chart-line
+    cards:
+      - type: statistics-graph
+        title: Bateria
+        entities:
+          - sensor.isel_asset_tracker_bateria
+        days_to_show: 30
+        stat_types:
+          - mean
+          - min
+          - max
+      - type: statistics-graph
+        title: Qualidade RF, Uplink
+        entities:
+          - sensor.isel_asset_tracker_rssi_uplink
+          - sensor.isel_asset_tracker_snr_uplink
+        days_to_show: 30
+        stat_types:
+          - mean
+          - min
+          - max
+      - type: statistics-graph
+        title: Qualidade RF, Downlink
+        entities:
+          - sensor.isel_asset_tracker_rssi_downlink
+          - sensor.isel_asset_tracker_snr_downlink
+        days_to_show: 30
+        stat_types:
+          - mean
+      - type: statistics-graph
+        title: GNSS, TTFF
+        entities:
+          - sensor.isel_asset_tracker_ttff_gps
+        days_to_show: 30
+        stat_types:
+          - mean
+          - min
+          - max
+      - type: statistics-graph
+        title: GNSS, Satélites visíveis
+        entities:
+          - sensor.isel_asset_tracker_satelites
+        days_to_show: 30
+        stat_types:
+          - mean
+          - min
+          - max
+      - type: statistics-graph
+        title: GNSS, Idade da posição
+        entities:
+          - sensor.isel_asset_tracker_posicao_idade
+        days_to_show: 30
+        stat_types:
+          - mean
+          - max
+      - type: statistics-graph
+        title: LoRaWAN, Tempo JOIN
+        entities:
+          - sensor.isel_asset_tracker_tempo_join
+        days_to_show: 30
+        stat_types:
+          - mean
+          - max
+      - type: history-graph
+        title: Spreading Factor (ADR)
+        entities:
+          - entity: sensor.isel_asset_tracker_spreading_factor
+        hours_to_show: 168
+      - type: history-graph
+        title: Coding Rate
+        entities:
+          - entity: sensor.isel_asset_tracker_coding_rate
+        hours_to_show: 168
+      - type: history-graph
+        title: Uptime por TX
+        entities:
+          - entity: sensor.isel_asset_tracker_uptime_tx
+        hours_to_show: 168
+      - type: history-graph
+        title: Wake code ao longo do tempo
+        entities:
+          - entity: sensor.isel_asset_tracker_wake_code
+        hours_to_show: 168
+      - type: history-graph
+        title: Wake reason (texto)
+        entities:
+          - entity: sensor.isel_asset_tracker_wake_reason
+        hours_to_show: 168
+      - type: history-graph
+        title: TX falhados (acumulado)
+        entities:
+          - entity: sensor.isel_asset_tracker_tx_fails_rtc
+        hours_to_show: 168
+      - type: history-graph
+        title: TX perdidos no ar (acumulado)
+        entities:
+          - entity: sensor.isel_asset_tracker_tx_perdidos_ar
+        hours_to_show: 168
+      - type: statistics-graph
+        title: TX perda observada (%)
+        entities:
+          - sensor.isel_asset_tracker_tx_perda
+        days_to_show: 30
+        stat_types:
+          - mean
+          - max
+      - type: history-graph
+        title: Heartbeats parados (heartbeat adaptativo)
+        entities:
+          - entity: sensor.isel_asset_tracker_heartbeats_parados
+        hours_to_show: 168
+      - type: statistics-graph
+        title: Distribuição de wake codes
+        entities:
+          - sensor.isel_asset_tracker_wake_code
+        days_to_show: 30
+        stat_types:
+          - mean
+          - min
+          - max
+      - type: history-graph
+        title: Crashes detetados ao longo do tempo
+        entities:
+          - entity: binary_sensor.isel_asset_tracker_crash_detetado
+        hours_to_show: 168
+      - type: history-graph
+        title: Contadores de reset NVS (brownout, wdt, poweron)
+        entities:
+          - entity: sensor.isel_asset_tracker_resets_brownout
+          - entity: sensor.isel_asset_tracker_resets_watchdog
+          - entity: sensor.isel_asset_tracker_resets_power_on
+        hours_to_show: 168
+      - type: statistics-graph
+        title: Boot count (LSB)
+        entities:
+          - sensor.isel_asset_tracker_boot_count_lsb
+        days_to_show: 30
+        stat_types:
+          - max

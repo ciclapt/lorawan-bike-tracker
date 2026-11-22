@@ -1,0 +1,45 @@
+# =============================================================
+#  Home Assistant - Automacao: notificacao a cada TX do tracker
+# =============================================================
+#  Dispara a cada uplink (o Node-RED publica o estado completo no topico
+#  MQTT "isel_tracker/state" em cada TX) e envia uma notificacao com:
+#    - o motivo do wake (movimento / timer / ...);
+#    - se tem fix de satelite com posicao (e as coordenadas), ou nao.
+#
+#  COMO INSTALAR:
+#   1. Descobre o teu servico de notificacao: Ferramentas de Programador ->
+#      Acoes (Services) -> procura "notify". Para a app movel do HA e algo
+#      como  notify.mobile_app_o_teu_telemovel .
+#   2. Substitui  notify.mobile_app_XXX  abaixo por esse servico.
+#   3. Cola isto em Definicoes -> Automacoes -> (criar) -> menu -> "Editar em
+#      YAML", OU acrescenta ao teu automations.yaml.
+#
+#  Para Telegram/Pushover/email, troca so a linha do "service:" pelo respetivo
+#  (ex: notify.telegram) - a estrutura da mensagem mantem-se.
+# =============================================================
+
+alias: Bike Tracker - notificacao por TX
+description: Notifica a cada uplink, com motivo (movimento/timer) e fix GPS.
+mode: queued
+max: 20
+
+trigger:
+  - platform: mqtt
+    topic: isel_tracker/state
+
+action:
+  - variables:
+      p: "{{ trigger.payload_json }}"
+  - service: notify.mobile_app_YOUR_PHONE      # replace with your notify service
+    data:
+      title: "Bike Tracker - {{ p.wake_reason | default('?') }}"
+      message: >-
+        {% if p.position_fresh %}
+        Fix GPS - {{ p.satellites }} sat - {{ '%.5f' | format(p.latitude) }}, {{ '%.5f' | format(p.longitude) }} - bat {{ p.battery_pct | default('?') }}%
+        {% else %}
+        Sem fix de satelite - posicao: {{ p.position_status | default('sem posicao') }} - bat {{ p.battery_pct | default('?') }}%
+        {% endif %}
+      data:
+        # Ao tocar na notificacao, abre o mapa na ultima posicao conhecida.
+        url: >-
+          {% if p.latitude is not none %}https://www.google.com/maps?q={{ p.latitude }},{{ p.longitude }}{% endif %}

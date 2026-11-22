@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "LoRaWAN Bike Tracker: event-driven LoRaWAN asset tracker for bicycles"
+authors:
+  - family-names: Ferreira
+    given-names: Eduardo S.
+    affiliation: "Instituto Superior de Engenharia de Lisboa (ISEL)"
+version: "1.1"
+date-released: 2026-07-09
+license: MIT
+keywords:
+  - LoRaWAN
+  - asset tracking
+  - GNSS
+  - low power
+  - The Things Network

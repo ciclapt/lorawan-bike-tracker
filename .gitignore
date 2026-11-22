@@ -1,0 +1,15 @@
+# LoRaWAN credentials: never commit
+firmware/**/secrets.h
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS and editors
+.DS_Store
+*.swp
+~$*
+
+# Arduino build output
+build/

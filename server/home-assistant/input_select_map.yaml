@@ -1,0 +1,13 @@
+# Adicionar ao configuration.yaml do Home Assistant
+# Cria um helper input_select para escolher o periodo do mapa
+
+input_select:
+  tracker_map_period:
+    name: Periodo do mapa
+    options:
+      - "24h"
+      - "72h"
+      - "7d"
+      - "30d"
+    initial: "72h"
+    icon: mdi:map-clock
