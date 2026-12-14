@@ -1,0 +1,75 @@
+{
+ "name": "ns.down.data.schedule.attempt",
+ "time": "2026-12-13T21:09:40.338911339Z",
+ "identifiers": [
+  {
+   "device_ids": {
+    "device_id": "isel-bike-tracker",
+    "application_ids": {
+     "application_id": "isel-tracker"
+    },
+    "dev_eui": "<removed>",
+    "join_eui": "<removed>",
+    "dev_addr": "260B8151"
+   }
+  }
+ ],
+ "data": {
+  "@type": "type.googleapis.com/ttn.lorawan.v3.DownlinkMessage",
+  "raw_payload": "YFGBCyaBAAAGUZEBHQ==",
+  "payload": {
+   "m_hdr": {
+    "m_type": "UNCONFIRMED_DOWN"
+   },
+   "mic": "UZEBHQ==",
+   "mac_payload": {
+    "f_hdr": {
+     "dev_addr": "260B8151",
+     "f_ctrl": {
+      "adr": true
+     },
+     "f_opts": "Bg=="
+    }
+   }
+  },
+  "request": {
+   "downlink_paths": [
+    {}
+   ],
+   "rx1_delay": 5,
+   "rx1_data_rate": {
+    "lora": {
+     "bandwidth": 125000,
+     "spreading_factor": 10,
+     "coding_rate": "4/5"
+    }
+   },
+   "rx1_frequency": "867900000",
+   "rx2_data_rate": {
+    "lora": {
+     "bandwidth": 125000,
+     "spreading_factor": 9,
+     "coding_rate": "4/5"
+    }
+   },
+   "rx2_frequency": "869525000",
+   "priority": "HIGHEST",
+   "frequency_plan_id": "EU_863_870_TTN"
+  },
+  "correlation_ids": [
+   "gs:uplink:01M9RKTTETHB456A1RGGR66NC7",
+   "ns:downlink:01M9RKTTVJ3SZVYWJQ3AB4Y5J5",
+   "ns:transmission:01M9RKTTVJNW036PJY6WZ6D4PS"
+  ]
+ },
+ "correlation_ids": [
+  "gs:uplink:01M9RKTTETHB456A1RGGR66NC7",
+  "ns:downlink:01M9RKTTVJ3SZVYWJQ3AB4Y5J5",
+  "ns:transmission:01M9RKTTVJNW036PJY6WZ6D4PS"
+ ],
+ "visibility": {
+  "rights": [
+   "RIGHT_APPLICATION_TRAFFIC_READ"
+  ]
+ }
+}

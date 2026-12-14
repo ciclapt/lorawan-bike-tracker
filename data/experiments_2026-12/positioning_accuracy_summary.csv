@@ -1,0 +1,6 @@
+condition,n,mean_m,median_m,rmse_m,p95_m,within_25m_pct
+"static open sky, receiver kept powered",19,5.4,6.0,5.8,8.5,100
+"static open sky, receiver off 30 s",12,22.3,16.7,28.2,55.8,67
+"static open sky, receiver off 10 min",8,46.3,20.8,73.1,187.5,62
+urban route 1 (riding),11,8.2,8.7,10.9,26.4,91
+route 2 (4 of 7 positions while stopped),7,6.0,7.9,7.1,10.7,100

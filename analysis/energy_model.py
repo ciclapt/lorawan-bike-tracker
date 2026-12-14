@@ -1,3 +1,4 @@
+# Author: Eduardo S. Ferreira (ISEL), 2026
 """Energy model of the tracker.
 
 Daily charge Q_day = 24*I_q + N_hb*Q_rep + Q_mov (currents in mA, durations in hours),

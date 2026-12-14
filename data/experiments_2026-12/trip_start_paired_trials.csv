@@ -1,0 +1,9 @@
+day,configuration,first_notification_after_onset_s,first_position_after_onset_s,note
+2026-12-13,alert-first,4.8,lost,
+2026-12-13,alert-first,1.1,10.0,
+2026-12-13,alert-first,1.4,lost,
+2026-12-13,GNSS-first,lost,lost,
+2026-12-13,GNSS-first,4.0,4.0,
+2026-12-13,GNSS-first,3.3,3.3,Packet Broker only
+2026-12-12,alert-first,<=23,alert + 8.9,onset not recorded by the phone track
+2026-12-12,GNSS-first,7.8,7.8,

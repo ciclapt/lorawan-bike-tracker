@@ -18,14 +18,14 @@ Lisboa (ISEL), 2025/2026.
 
 | Folder | Contents |
 |---|---|
-| `firmware/` | Arduino firmware v1.1-OPT for the Heltec Wireless Tracker (see `firmware/README.md`) |
-| `server/ttn/` | Payload decoder for the TTN application server |
+| `firmware/` | Arduino firmware v1.1-OPT used in the field and test firmware v1.2 used in the controlled experiments (see `firmware/README.md`) |
+| `server/ttn/` | Payload decoders for the TTN application server (`decoder.js` for v1.1-OPT, `decoder_v1.6.js` for v1.2) |
 | `server/node-red/` | Node-RED function nodes: payload extraction, MQTT Discovery, JSON Lines logger, battery-life flow |
 | `server/home-assistant/` | Lovelace dashboard, map selector and notification automation |
 | `hardware/` | Wiring of the accelerometer, bill of materials and the parametric 3D enclosure (OpenSCAD + STL) |
-| `data/` | Field-campaign telemetry, 152 uplinks, 14 to 26 June 2026 (see `data/README.md`) |
-| `analysis/` | Energy model and scripts that reproduce the figures and summaries in `results/` |
-| `results/` | Generated figures and field summary |
+| `data/` | Field-campaign telemetry (June 2026), the complete anonymised field log (14 June to 11 December 2026) and the controlled experiments of December 2026 (see `data/README.md`) |
+| `analysis/` | Scripts of the original submission and, in `analysis/revision/`, the scripts of the revised analysis |
+| `results/` | Generated figures and summaries; `results/revision/` holds the revised results |
 
 ## Main features
 
@@ -39,22 +39,39 @@ Lisboa (ISEL), 2025/2026.
   with energy, radio and crash-diagnostic fields.
 - Home Assistant entities created automatically through MQTT Discovery.
 
-## Key results
+## Key results (revised analysis, December 2026)
 
 | Quantity | Value | Origin |
 |---|---|---|
-| Deep-sleep current (MCU + regulator) | 19.7 µA | measured |
-| Quiescent current of the assembled device | ≈0.15 mA (accelerometer breakout LED included) | measured + estimated |
-| Median time to first fix, cold / warm start | 45 s / 1 s | field |
-| Uplinks received / transmitted | 152 / 193 (21.2% lost, all outside the local gateway footprint) | field |
-| Endurance, parked (5 h heartbeat) | ≈286 days | model |
-| Endurance, 1 h of riding per day (receiver kept warm) | ≈56 days | model |
-| Brownout or watchdog resets in 12 days | 0 | field |
+| Quiescent current of the complete device, at the battery terminals | 0.6 mA (before the first trip of a session) to 1.14 mA | measured |
+| Current at the battery terminals: GNSS acquisition / receiver kept powered in deep sleep / TX at 14 dBm | 77.6 / 41.8 / 145.8 mA | measured |
+| GNSS success with the receiver kept powered / previously off | 76.8% (43/56) / 58.6% (34/58) | field campaign |
+| Median TTFF of successful fixes, receiver kept powered / previously off | 1 s / 43.5 s | field campaign |
+| Uplinks received / transmitted | 152 / 193 (PDR 78.8%) | field campaign |
+| Charge during a 35 min ride, receiver kept powered / powered down between reports | 24.4 / 3.3 mAh | controlled experiment |
+| Endurance, parked | 56 to 99 days | model with measured currents |
+| Endurance, 1 h of riding per day, receiver kept powered / powered down between reports | 22 to 26 / 46 to 69 days | model with measured currents |
 
-`results/figures/energy_parametric.png` shows the endurance as a function of the reporting
-interval, the daily riding time, the spreading factor and the GNSS timeout.
+The values of the original submission (0.15 mA quiescent current and 286 days parked) were based on
+bench currents of the board alone and are superseded by the table above. The first release
+(v1.1) also labelled as "cached" the positions reported with a TTFF of 0 s; they are fresh fixes
+obtained in less than 0.5 s, and no cached position was transmitted.
 
 ## Reproducing the analysis
+
+Revised analysis (December 2026), from the files in `data/`:
+
+```bash
+cd analysis/revision
+pip install -r ../requirements.txt
+python3 analysis.py          # results/revision/results.json (field log re-analysis)
+python3 energy_model_v2.py   # results/revision/energy_model_v2.json
+python3 figs_data.py         # field figures in results/revision/figures/
+python3 figs_revision.py     # experiment figures
+python3 diagrams.py          # hardware, state machine and methodology diagrams
+```
+
+Original submission:
 
 ```bash
 cd analysis
@@ -74,6 +91,10 @@ python3 field_summary.py ../data/field_campaign_2026-06.jsonl   # text summary (
    JoinEUI and AppKey, and flash the firmware (see `firmware/README.md`).
 4. Optionally import the Node-RED nodes and the Home Assistant configuration in `server/`.
 
+## Authors
+
+Eduardo S. Ferreira and Luís M. Pires, Instituto Superior de Engenharia de Lisboa (ISEL).
+
 ## Licence
 
 - Firmware, server code and analysis scripts: MIT (`LICENSE`).
@@ -85,4 +106,4 @@ If you use this work, please cite it as described in `CITATION.cff`.
 
 ## Acknowledgements
 
-Supervision: Luís M. Pires. Laboratory facilities: Instituto Superior de Engenharia de Lisboa.
+Laboratory facilities: Instituto Superior de Engenharia de Lisboa.

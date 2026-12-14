@@ -1,3 +1,4 @@
+# Author: Eduardo S. Ferreira (ISEL), 2026
 """Field-campaign figures: TTFF histogram, uplink RSSI per gateway, battery voltage."""
 import json, os, matplotlib
 matplotlib.use('Agg')

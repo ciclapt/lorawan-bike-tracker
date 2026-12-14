@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Author: Eduardo S. Ferreira (ISEL), 2026
 # =========================================================
 # Exporta cada peca do tracker_case.scad para um STL separado
 # =========================================================

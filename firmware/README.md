@@ -1,4 +1,13 @@
-# Firmware (v1.1-OPT)
+# Firmware
+
+Two versions are included:
+
+- `isel_tracker/`: **v1.1-OPT**, the firmware used without changes in the field campaign and in
+  the long-term operation (June to December 2026).
+- `isel_tracker_v1.2_test/`: **v1.2-TEST**, the firmware of the controlled experiments of
+  December 2026 (see the section at the end of this file).
+
+The rest of this section describes v1.1-OPT.
 
 Arduino sketch for the Heltec Wireless Tracker V1.1 (ESP32-S3FN8, SX1262, UC6580).
 Code comments are in Portuguese.
@@ -62,3 +71,25 @@ during development; the values in force are the `#define`s above.
 | Counters and diagnostics | mixed | bytes 21–33 | bytes 4–22 |
 
 All fields are big-endian. `server/ttn/decoder.js` is the reference implementation.
+
+## Test firmware v1.2 (controlled experiments, December 2026)
+
+`isel_tracker_v1.2_test/isel_tracker_v1.2_test.ino` is based on v1.1-OPT and behaves like it with
+`TEST_MODE = TEST_MODE_NORMAL`, `TEST_ALERT_FIRST = 0` and `TEST_MIN_SLEEP_S = 420`, except for the
+changes listed in `CHANGELOG.md`. Built with the Heltec-esp32 Arduino board package 3.3.8 and the
+Heltec ESP32 Dev-Boards library 2.1.6 (the exact versions used to build v1.1-OPT in June 2026 were
+not recorded). Use `server/ttn/decoder_v1.6.js` as the TTN payload decoder.
+
+Configurations used in the experiments (only these `#define`s change):
+
+| Experiment | `TEST_MODE` | `TEST_ALERT_FIRST` | `TEST_MIN_SLEEP_S` | `GPS_KEEP_WARM_IN_MOTION` |
+|---|---|---|---|---|
+| Paired alert-first / GNSS-first trip starts, positioning on routes | `TEST_MODE_NORMAL` | 2 (alternate) | 180 | true |
+| Phase currents at the battery terminals and at USB | `TEST_MODE_E0_PHASES` | 0 | 420 | true |
+| Park-and-ride cycle, receiver kept powered while riding | `TEST_MODE_NORMAL` | 0 | 420 | true |
+| Park-and-ride cycle, receiver powered down between reports | `TEST_MODE_NORMAL` | 0 | 420 | false |
+| GNSS acquisition by power regime (static) | `TEST_MODE_E2_GNSS` | 0 | 420 | true |
+| SF7/SF10/SF12 comparison | `TEST_MODE_E7_SF` | 0 | 420 | true |
+
+`TEST_MODE_E4_MOTION` (motion detection with disturbances) is implemented but the corresponding
+experiment was not carried out.

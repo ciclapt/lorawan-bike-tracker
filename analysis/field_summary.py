@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Author: Eduardo S. Ferreira (ISEL), 2026
 # -*- coding: utf-8 -*-
 """
 Analise dos testes de campo do ISEL Asset Tracker (LoRaWAN/velocipede).

@@ -1,3 +1,4 @@
+# Author: Eduardo S. Ferreira (ISEL), 2026
 """Parametric analysis of the energy model (reporting interval, riding time, SF, GNSS timeout)."""
 import matplotlib
 matplotlib.use('Agg')

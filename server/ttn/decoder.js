@@ -1,3 +1,4 @@
+// Author: Eduardo S. Ferreira (ISEL), 2026
 /**
  * TTN Payload Decoder, ISEL Asset Tracker v1.5
  *

@@ -1,3 +1,4 @@
+// Author: Eduardo S. Ferreira (ISEL), 2026
 // =============================================================
 //  Node-RED, funcao "Logger JSONL" v1.1
 //  Grava cada uplink do tracker numa linha JSON (JSONL) para

@@ -1,3 +1,4 @@
+// Author: Eduardo S. Ferreira (ISEL), 2026
 // =============================================================
 //  Node-RED, funcao "Extrair Payload" v1.9
 //  Firmware v1.1-TESTES OTIMIZADO + diagnostico de crash + reset counters

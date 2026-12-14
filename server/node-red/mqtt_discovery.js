@@ -1,3 +1,4 @@
+// Author: Eduardo S. Ferreira (ISEL), 2026
 // =============================================================
 //  Node-RED, funcao "MQTT Discovery" (uma vez no arranque)
 //  Firmware v1.1-TESTES OTIMIZADO + crash diag + reset counters

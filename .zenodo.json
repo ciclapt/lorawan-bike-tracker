@@ -1,0 +1,25 @@
+{
+  "title": "LoRaWAN Bike Tracker: event-driven LoRaWAN asset tracker for bicycles (v1.2, revision release)",
+  "upload_type": "software",
+  "description": "Firmware (field version v1.1-OPT and test version v1.2), TTN payload decoders, Node-RED and Home Assistant configuration, 3D-printable enclosure, anonymised field log (June to December 2026), data of the controlled experiments of December 2026 and the scripts that reproduce the figures and tables of the paper submitted to MDPI Designs (manuscript designs-4762207). Code under MIT; data, results, figures and hardware files under CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Ferreira, Eduardo S.",
+      "affiliation": "Instituto Superior de Engenharia de Lisboa (ISEL)"
+    },
+    {
+      "name": "Pires, Luís M.",
+      "affiliation": "Instituto Superior de Engenharia de Lisboa (ISEL)"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "LoRaWAN",
+    "asset tracking",
+    "GNSS",
+    "low power",
+    "The Things Network",
+    "bicycle"
+  ],
+  "version": "1.2"
+}

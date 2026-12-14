@@ -1,0 +1,403 @@
+{
+ "log": "field_log_2026-06-14_to_2026-12-11.jsonl",
+ "log_last": "2026-12-11 20:43:32",
+ "currents_battery_mA": {
+  "mcu": 35.59,
+  "rx": 42.18,
+  "tx": 145.78,
+  "gnss": 77.61,
+  "warm": 41.75,
+  "sleep": 1.14
+ },
+ "iq_range_mA": {
+  "lo": 0.6,
+  "hi": 1.14
+ },
+ "old_currents_mA": {
+  "q": 0.15,
+  "act": 31.0,
+  "warm": 24.1,
+  "tx": 49.9
+ },
+ "reconstruction": [
+  {
+   "label": "A campanha 14-24 Jun",
+   "start": "2026-06-14 17:00:00",
+   "end": "2026-06-24 17:00:00",
+   "days": 10.0,
+   "frames": 111,
+   "wakes": 102,
+   "motion_wakes": 83,
+   "active_h": 1.5080555555555555,
+   "lost_frames": 36,
+   "v_first": 4.114,
+   "v_last": 3.301,
+   "observed": "4.11 -> 3.31 V; recarga a 24 Jun (descarga parcial)",
+   "old_model_mAh": 316.11805555555554,
+   "active_mAh": 118.20172605671111,
+   "warm_mAh": 404.27916666666664,
+   "lost_corr_mAh": 184.40502096119218,
+   "quiescent_lo_mAh": 137.28516666666667,
+   "total_lo_mAh": 844.1710803512367,
+   "mean_current_lo_mA": 3.5173795014634863,
+   "quiescent_hi_mAh": 260.84181666666666,
+   "total_hi_mAh": 967.7277303512367,
+   "mean_current_hi_mA": 4.032198876463486
+  },
+  {
+   "label": "B 24 Jun-7 Jul",
+   "start": "2026-06-24 21:00:00",
+   "end": "2026-07-07 08:25:00",
+   "days": 12.475694444444445,
+   "frames": 117,
+   "wakes": 106,
+   "motion_wakes": 82,
+   "active_h": 1.8741666666666668,
+   "lost_frames": 44,
+   "v_first": 4.138,
+   "v_last": 2.879,
+   "observed": "carregada at\u00e9 4.14 V (carga ~2 h, n\u00edvel inicial incerto) -> bateria vazia (2.8-2.9 V)",
+   "old_model_mAh": 333.5683333333333,
+   "active_mAh": 146.64066201653333,
+   "warm_mAh": 399.40833333333336,
+   "lost_corr_mAh": 226.66184712635976,
+   "quiescent_lo_mAh": 172.7855,
+   "total_lo_mAh": 945.4963424762266,
+   "mean_current_lo_mA": 3.157794631147987,
+   "quiescent_hi_mAh": 328.29245,
+   "total_hi_mAh": 1101.0032924762265,
+   "mean_current_hi_mA": 3.6771610102184016
+  },
+  {
+   "label": "C 7 Jul-11 Ago",
+   "start": "2026-07-07 17:00:00",
+   "end": "2026-08-11 07:10:00",
+   "days": 34.59027777777778,
+   "frames": 204,
+   "wakes": 175,
+   "motion_wakes": 98,
+   "active_h": 4.091944444444445,
+   "lost_frames": 29,
+   "v_first": 3.87,
+   "v_last": 2.476,
+   "observed": "recarregada (3.87 V, n\u00edvel inicial incerto) -> brownout a 11 Ago (2.48 V)",
+   "old_model_mAh": 526.9186111111111,
+   "active_mAh": 319.61274974773335,
+   "warm_mAh": 477.34166666666664,
+   "lost_corr_mAh": 132.0667318629577,
+   "quiescent_lo_mAh": 488.78483333333327,
+   "total_lo_mAh": 1417.8059816106909,
+   "mean_current_lo_mA": 1.7078570346645545,
+   "quiescent_hi_mAh": 928.6911833333332,
+   "total_hi_mAh": 1857.712331610691,
+   "mean_current_hi_mA": 2.2377582793945288
+  },
+  {
+   "label": "D 22 Nov-11 Dez (secretaria)",
+   "start": "2026-11-22 18:17:00",
+   "end": "2026-12-11 20:45:00",
+   "days": 19.102777777777778,
+   "frames": 171,
+   "wakes": 154,
+   "motion_wakes": 109,
+   "active_h": 4.476944444444444,
+   "lost_frames": 6,
+   "v_first": 3.897,
+   "v_last": 3.682,
+   "observed": "3.90 -> 3.68 V; descarga parcial, terminada para os ensaios",
+   "old_model_mAh": 514.0269444444444,
+   "active_mAh": 349.09342531359994,
+   "warm_mAh": 530.9208333333333,
+   "lost_corr_mAh": 34.286269817412986,
+   "quiescent_lo_mAh": 264.7638333333333,
+   "total_lo_mAh": 1179.0643617976798,
+   "mean_current_lo_mA": 2.5717559149287768,
+   "quiescent_hi_mAh": 503.05128333333323,
+   "total_hi_mAh": 1417.3518117976796,
+   "mean_current_hi_mA": 3.091504606218583
+  }
+ ],
+ "repeats": {
+  "n": 66,
+  "by_type": {
+   "gps": 35,
+   "alive": 31
+  },
+  "by_reason": {
+   "movimento": 24,
+   "timer": 42
+  },
+  "classes": {
+   "short": {
+    "n": 21,
+    "extra_s_median": 6,
+    "q_mean_mAh": 0.1461560643301587,
+    "q_old_mean_mAh": 0.062261585439153444
+   },
+   "long": {
+    "n": 45,
+    "extra_s_median": 107,
+    "q_mean_mAh": 1.7567742474666668,
+    "q_old_mean_mAh": 0.7050626599506172
+   }
+  },
+  "extra_active_s": 3777,
+  "airtime_s": 36.876288,
+  "total_mAh": 82.12411848693336,
+  "total_old_mAh": 33.03531299199998,
+  "mean_mAh": 1.2443048255595963,
+  "calendar_days": 180.1486226851852,
+  "operating_days": 76.68329861111111,
+  "per_calendar_day_mAh": 0.45586870031444854,
+  "per_operating_day_mAh": 1.070951823596095,
+  "repeats_per_operating_day": 0.8606828500520041
+ },
+ "heartbeat": {
+  "n": 164,
+  "uptime_median_s": 73.0,
+  "q_mAh": 1.5838802149333333
+ },
+ "E5": {
+  "A1 parado": {
+   "min": 20.0,
+   "usb_mAh": 0.29756177786986093,
+   "usb_mWh": 1.5336761714332217,
+   "bat_mAh": 0.20234200895150534,
+   "bat_mean_mA": 0.607026026854516
+  },
+  "A2 viagem": {
+   "min": 35.0,
+   "usb_mAh": 27.05435654246143,
+   "usb_mWh": 139.14696038018272,
+   "bat_mAh": 24.378811474617166,
+   "bat_mean_mA": 41.792248242200856
+  },
+  "A3 parado": {
+   "min": 20.0,
+   "usb_mAh": 3.2116480806337386,
+   "usb_mWh": 16.54098992954721,
+   "bat_mAh": 2.7766422604962577,
+   "bat_mean_mA": 8.329926781488775
+  }
+ },
+ "E6": {
+  "B1 parado": {
+   "min": 20.0,
+   "usb_mAh": 0.29805275005764403,
+   "usb_mWh": 1.5356552471217753,
+   "bat_mAh": 0.20267587003919868,
+   "bat_mean_mA": 0.6080276101175961
+  },
+  "B2 viagem": {
+   "min": 35.0,
+   "usb_mAh": 3.6353619703120335,
+   "usb_mWh": 18.694560673631642,
+   "bat_mAh": 3.273157486806738,
+   "bat_mean_mA": 5.611127120240122
+  },
+  "B3 parado": {
+   "min": 20.0,
+   "usb_mAh": 1.0059227270947335,
+   "usb_mWh": 5.176530225578204,
+   "bat_mAh": 0.8184504420543288,
+   "bat_mean_mA": 2.4553513261629867
+  }
+ },
+ "projection": {
+  "i_ride_mA": {
+   "continuo": 41.792248242200856,
+   "ciclo": 5.611127120240122
+  },
+  "trip_end_mAh": {
+   "continuo": 2.396642260496258,
+   "ciclo": 0.43845044205432887
+  },
+  "q_hb": 1.5838802149333333,
+  "q_mac": 1.2443048255595963,
+  "cap": 1700.0,
+  "rows": [
+   {
+    "iq": "lo",
+    "strategy": "continuo",
+    "ride_h": 0,
+    "q_day_mAh": 17.228185040492928,
+    "days": 98.67551317822159
+   },
+   {
+    "iq": "lo",
+    "strategy": "continuo",
+    "ride_h": 0.5,
+    "q_day_mAh": 44.20147389751921,
+    "days": 38.46025596208483
+   },
+   {
+    "iq": "lo",
+    "strategy": "continuo",
+    "ride_h": 1,
+    "q_day_mAh": 64.79759801861964,
+    "days": 26.23554039011606
+   },
+   {
+    "iq": "lo",
+    "strategy": "continuo",
+    "ride_h": 2,
+    "q_day_mAh": 105.98984626082049,
+    "days": 16.03927225082136
+   },
+   {
+    "iq": "lo",
+    "strategy": "continuo",
+    "ride_h": 4,
+    "q_day_mAh": 188.3743427452222,
+    "days": 9.024583577707626
+   },
+   {
+    "iq": "lo",
+    "strategy": "ciclo",
+    "ride_h": 0,
+    "q_day_mAh": 17.228185040492928,
+    "days": 98.67551317822159
+   },
+   {
+    "iq": "lo",
+    "strategy": "ciclo",
+    "ride_h": 0.5,
+    "q_day_mAh": 22.19452969965498,
+    "days": 76.5954504558133
+   },
+   {
+    "iq": "lo",
+    "strategy": "ciclo",
+    "ride_h": 1,
+    "q_day_mAh": 24.700093259775038,
+    "days": 68.82565106620505
+   },
+   {
+    "iq": "lo",
+    "strategy": "ciclo",
+    "ride_h": 2,
+    "q_day_mAh": 29.711220380015163,
+    "days": 57.21744102923087
+   },
+   {
+    "iq": "lo",
+    "strategy": "ciclo",
+    "ride_h": 4,
+    "q_day_mAh": 39.73347462049541,
+    "days": 42.78508276049692
+   },
+   {
+    "iq": "hi",
+    "strategy": "continuo",
+    "ride_h": 0,
+    "q_day_mAh": 30.18818504049293,
+    "days": 56.31342188076907
+   },
+   {
+    "iq": "hi",
+    "strategy": "continuo",
+    "ride_h": 0.5,
+    "q_day_mAh": 56.891473897519205,
+    "days": 29.88145469850676
+   },
+   {
+    "iq": "hi",
+    "strategy": "continuo",
+    "ride_h": 1,
+    "q_day_mAh": 77.21759801861963,
+    "days": 22.015706828773354
+   },
+   {
+    "iq": "hi",
+    "strategy": "continuo",
+    "ride_h": 2,
+    "q_day_mAh": 117.8698462608205,
+    "days": 14.422687853840646
+   },
+   {
+    "iq": "hi",
+    "strategy": "continuo",
+    "ride_h": 4,
+    "q_day_mAh": 199.17434274522222,
+    "days": 8.53523589719881
+   },
+   {
+    "iq": "hi",
+    "strategy": "ciclo",
+    "ride_h": 0,
+    "q_day_mAh": 30.18818504049293,
+    "days": 56.31342188076907
+   },
+   {
+    "iq": "hi",
+    "strategy": "ciclo",
+    "ride_h": 0.5,
+    "q_day_mAh": 34.88452969965498,
+    "days": 48.73220349067264
+   },
+   {
+    "iq": "hi",
+    "strategy": "ciclo",
+    "ride_h": 1,
+    "q_day_mAh": 37.12009325977504,
+    "days": 45.79729873260298
+   },
+   {
+    "iq": "hi",
+    "strategy": "ciclo",
+    "ride_h": 2,
+    "q_day_mAh": 41.591220380015166,
+    "days": 40.874011016441834
+   },
+   {
+    "iq": "hi",
+    "strategy": "ciclo",
+    "ride_h": 4,
+    "q_day_mAh": 50.533474620495404,
+    "days": 33.641066892133175
+   }
+  ],
+  "old": {
+   "parked": 286,
+   "continuo": [
+    95,
+    57,
+    32,
+    17
+   ],
+   "ciclo": [
+    215,
+    172,
+    122,
+    78
+   ]
+  }
+ },
+ "airtime": {
+  "frames_s": {
+   "position": 0.657408,
+   "alert": 0.411648,
+   "alive": 0.534528
+  },
+  "budget_s": 30.0,
+  "reserve_s": 6.0,
+  "motion_share_s": 24.0,
+  "reports_to_80pct": 29,
+  "riding_h_to_80pct": 3.48,
+  "reports_after_80pct": 7,
+  "riding_h_after_80pct": 1.68,
+  "reserve_use": {
+   "heartbeats_max": 5,
+   "hb_s": 2.67264,
+   "alerts_left": 8
+  },
+  "typical_1h_2trips_s": 9.754624000000002,
+  "typical_pct": 32.515413333333335,
+  "worst_hour_duty_pct": 0.15217777777777777,
+  "charge_per_tx_8B_mAh": {
+   "SF7": 0.0022910136888888892,
+   "SF10": 0.015010804622222224,
+   "SF12": 0.0600432184888889
+  }
+ }
+}

@@ -1,3 +1,4 @@
+// Author: Eduardo S. Ferreira (ISEL), 2026
 /*
  * ============================================================
  *  ISEL Asset Tracker para Velocipedes, v1.1-TESTES OTIMIZADO

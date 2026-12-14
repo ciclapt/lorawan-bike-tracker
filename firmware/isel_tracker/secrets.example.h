@@ -1,3 +1,4 @@
+// Author: Eduardo S. Ferreira (ISEL), 2026
 // Copy this file to secrets.h (same folder) and fill in the values from your
 // The Things Network application. secrets.h is listed in .gitignore and must
 // never be committed.
