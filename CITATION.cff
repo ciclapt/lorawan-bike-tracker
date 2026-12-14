@@ -9,6 +9,14 @@ authors:
     given-names: Luís M.
     affiliation: "Instituto Superior de Engenharia de Lisboa (ISEL)"
 version: "1.2"
+doi: 10.5281/zenodo.25195734
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25195733
+    description: "Concept DOI (all versions)"
+  - type: doi
+    value: 10.5281/zenodo.25195734
+    description: "Version 1.2"
 date-released: 2026-12-14
 license: MIT
 keywords:

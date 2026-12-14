@@ -1,5 +1,7 @@
 # LoRaWAN Bike Tracker
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25195734.svg)](https://doi.org/10.5281/zenodo.25195734)
+
 An event-driven LoRaWAN asset tracker for bicycles: firmware, server-side integration
 (The Things Network, Node-RED, Home Assistant), 3D-printable enclosure, field data and
 analysis scripts.
@@ -102,7 +104,7 @@ Eduardo S. Ferreira and Luís M. Pires, Instituto Superior de Engenharia de Lisb
 
 ## Citation
 
-If you use this work, please cite it as described in `CITATION.cff`.
+If you use this work, please cite it as described in `CITATION.cff`. Archived release v1.2: DOI 10.5281/zenodo.25195734 (all versions: 10.5281/zenodo.25195733).
 
 ## Acknowledgements
 
